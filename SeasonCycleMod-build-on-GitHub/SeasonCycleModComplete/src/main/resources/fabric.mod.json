@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "seasoncycle",
+  "version": "${version}",
+  "name": "Season Cycle",
+  "description": "A lightweight four-season calendar for Minecraft: spring, summer, autumn and winter.",
+  "authors": ["nyekwa + ChatGPT"],
+  "environment": "*",
+  "entrypoints": { "main": ["com.nyekwa.seasoncycle.SeasonCycleMod"] },
+  "depends": { "fabricloader": ">=0.19.5", "minecraft": "26.3", "fabric-api": "*", "java": ">=25" }
+}
