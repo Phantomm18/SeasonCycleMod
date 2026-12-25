@@ -9,6 +9,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.commands.Commands;
 import net.minecraft.world.level.Level;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.clock.WorldClocks;
 
 public final class SeasonCycleMod implements ModInitializer {
     public static final String MOD_ID = "seasoncycle";
@@ -78,9 +80,12 @@ public final class SeasonCycleMod implements ModInitializer {
                                 long nextBoundary =
                                         (currentIndex + 1)
                                         * TICKS_PER_SEASON;
+ var clock = server.overworld().registryAccess()
+        .lookupOrThrow(Registries.WORLD_CLOCK)
+        .getOrThrow(WorldClocks.OVERWORLD);
 
-                                server.overworld().setDayTime(
-                                        nextBoundary);
+server.overworld().clockManager()
+        .setTotalTicks(clock, nextBoundary);
 
                                 lastSeasonIndex = currentIndex + 1;
 
