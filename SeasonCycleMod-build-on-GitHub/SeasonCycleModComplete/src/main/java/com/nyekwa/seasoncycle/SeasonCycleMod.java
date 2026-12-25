@@ -43,14 +43,14 @@ public final class SeasonCycleMod implements ModInitializer {
                 .executes(context -> {
                     MinecraftServer server = context.getSource().getServer();
                     Level level = server.overworld();
-                    context.getSource().sendSuccess(() -> seasonText(level.getDayTime()), false);
+                    context.getSource().sendSuccess(() -> seasonText(level.getOverworldClockTime()), false);
                     return 1;
                 })
                 .then(Commands.literal("next")
                     .executes(context -> {
                         MinecraftServer server = context.getSource().getServer();
-                        long day = Math.floorDiv(server.overworld().getDayTime(), TICKS_PER_DAY);
-                        Season current = getSeason(server.overworld().getDayTime());
+                        long day = Math.floorDiv(server.overworld().getOverworldClockTime(), TICKS_PER_DAY);
+                        Season current = getSeason(server.overworld().getOverworldClockTime());
                         Season next = Season.values()[(current.ordinal() + 1) % 4];
                         context.getSource().sendSuccess(() -> Component.literal("Next season: " + next.name()), false);
                         return 1;
