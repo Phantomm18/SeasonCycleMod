@@ -18,11 +18,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build mod jar
+      - name: Build Mod Jar
         run: gradle build --no-daemon
+        working-directory: SeasonCycleMod-build-on-GitHub/SeasonCycleModComplete
 
       - uses: actions/upload-artifact@v4
         with:
           name: SeasonCycleMod
-          path: '**/build/libs/*.jar'
+          path: SeasonCycleMod-build-on-GitHub/SeasonCycleModComplete/build/libs/*.jar
           if-no-files-found: error
