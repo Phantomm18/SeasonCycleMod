@@ -59,7 +59,7 @@ public final class SeasonCycleMod implements ModInitializer {
 
     private void onServerTick(MinecraftServer server) {
         if (server.overworld() == null) return;
-        long time = server.overworld().getDayTime();
+        long time = server.overworld().getOverworldClockTime();
         long day = Math.floorDiv(time, TICKS_PER_DAY);
         long seasonIndex = Math.floorDiv(day, DAYS_PER_SEASON);
         if (lastSeasonIndex != Long.MIN_VALUE && seasonIndex != lastSeasonIndex) {
