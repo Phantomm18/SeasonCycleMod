@@ -39,7 +39,7 @@ public final class DynamicSnow {
             for (ServerPlayer player :
                     server.getPlayerList().getPlayers()) {
 
-                if (player.serverLevel() != level) {
+                if (player.level() != level) {
                     continue;
                 }
 
