@@ -49,7 +49,7 @@ public final class SeasonCycleMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ServerTickEvents.END_SERVER_TICK.register(this::onServerTick);
-
+        DynamicSnow.register();
         CommandRegistrationCallback.EVENT.register(
             (dispatcher, registryAccess, environment) ->
                 dispatcher.register(
